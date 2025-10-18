@@ -1,0 +1,10 @@
+lane :internal do 
+  gradle(task: "clean assembleRelease")
+  upload_to_play_store(
+    track: 'internal',
+    aab: 'build/app/outputs/bundle/release/app.aab'
+  )
+  slack(
+    message: "New APK ready in Internal Testing! "
+  )
+end
